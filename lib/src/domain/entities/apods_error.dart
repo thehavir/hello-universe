@@ -1,8 +1,11 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:equatable/equatable.dart';
 
-part 'apods_error.freezed.dart';
+final class ApodsError extends Equatable {
+  const ApodsError(this.error, this.stackTrace);
 
-@freezed
-abstract class ApodsError with _$ApodsError {
-  const factory ApodsError(Object error, StackTrace stackTrace) = _ApodsError;
+  final Object error;
+  final StackTrace stackTrace;
+
+  @override
+  List<Object?> get props => [error, stackTrace];
 }

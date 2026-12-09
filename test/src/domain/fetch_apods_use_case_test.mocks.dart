@@ -4,14 +4,14 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'package:fpdart/fpdart.dart' as _i5;
-import 'package:hello_universe/src/domain/apods_pagination_handler.dart' as _i3;
-import 'package:hello_universe/src/domain/apods_repository.dart' as _i4;
-import 'package:hello_universe/src/domain/entities/apod.dart' as _i7;
-import 'package:hello_universe/src/domain/entities/apods_error.dart' as _i6;
-import 'package:hello_universe/src/domain/entities/apods_page_key.dart' as _i2;
+import 'package:fpdart/fpdart.dart' as _i6;
+import 'package:hello_universe/src/domain/apods_pagination_handler.dart' as _i2;
+import 'package:hello_universe/src/domain/apods_repository.dart' as _i5;
+import 'package:hello_universe/src/domain/entities/apod.dart' as _i8;
+import 'package:hello_universe/src/domain/entities/apods_error.dart' as _i7;
+import 'package:hello_universe/src/domain/entities/apods_page_key.dart' as _i3;
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:mockito/src/dummies.dart' as _i8;
+import 'package:mockito/src/dummies.dart' as _i4;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -29,37 +29,32 @@ import 'package:mockito/src/dummies.dart' as _i8;
 // ignore_for_file: subtype_of_sealed_class
 // ignore_for_file: invalid_use_of_internal_member
 
-class _FakeApodsPageKey_0 extends _i1.SmartFake implements _i2.ApodsPageKey {
-  _FakeApodsPageKey_0(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
 /// A class which mocks [ApodsPaginationHandler].
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockApodsPaginationHandler extends _i1.Mock
-    implements _i3.ApodsPaginationHandler {
+    implements _i2.ApodsPaginationHandler {
   @override
-  _i2.ApodsPageKey nextPageKey(_i2.ApodsPageKey? currentPageKey) =>
+  _i3.ApodsPageKey nextPageKey(_i3.ApodsPageKey? currentPageKey) =>
       (super.noSuchMethod(
         Invocation.method(#nextPageKey, [currentPageKey]),
-        returnValue: _FakeApodsPageKey_0(
+        returnValue: _i4.dummyValue<_i3.ApodsPageKey>(
           this,
           Invocation.method(#nextPageKey, [currentPageKey]),
         ),
-        returnValueForMissingStub: _FakeApodsPageKey_0(
+        returnValueForMissingStub: _i4.dummyValue<_i3.ApodsPageKey>(
           this,
           Invocation.method(#nextPageKey, [currentPageKey]),
         ),
-      ) as _i2.ApodsPageKey);
+      ) as _i3.ApodsPageKey);
 }
 
 /// A class which mocks [ApodsRepository].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockApodsRepository extends _i1.Mock implements _i4.ApodsRepository {
+class MockApodsRepository extends _i1.Mock implements _i5.ApodsRepository {
   @override
-  _i5.TaskEither<_i6.ApodsError, List<_i7.Apod>> fetchApods({
+  _i6.TaskEither<_i7.ApodsError, List<_i8.Apod>> fetchApods({
     required DateTime? startDate,
     required DateTime? endDate,
   }) => (super.noSuchMethod(
@@ -67,20 +62,20 @@ class MockApodsRepository extends _i1.Mock implements _i4.ApodsRepository {
       #startDate: startDate,
       #endDate: endDate,
     }),
-    returnValue: _i8.dummyValue<_i5.TaskEither<_i6.ApodsError, List<_i7.Apod>>>(
+    returnValue: _i4.dummyValue<_i6.TaskEither<_i7.ApodsError, List<_i8.Apod>>>(
       this,
       Invocation.method(#fetchApods, [], {
         #startDate: startDate,
         #endDate: endDate,
       }),
     ),
-    returnValueForMissingStub: _i8
-        .dummyValue<_i5.TaskEither<_i6.ApodsError, List<_i7.Apod>>>(
+    returnValueForMissingStub: _i4
+        .dummyValue<_i6.TaskEither<_i7.ApodsError, List<_i8.Apod>>>(
           this,
           Invocation.method(#fetchApods, [], {
             #startDate: startDate,
             #endDate: endDate,
           }),
         ),
-  ) as _i5.TaskEither<_i6.ApodsError, List<_i7.Apod>>);
+  ) as _i6.TaskEither<_i7.ApodsError, List<_i8.Apod>>);
 }

@@ -1,14 +1,18 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:hello_universe/src/domain/entities/apods_page_key.dart';
+import 'package:equatable/equatable.dart';
 import 'package:hello_universe/src/domain/entities/apod.dart';
+import 'package:hello_universe/src/domain/entities/apods_page_key.dart';
 
-part 'apods_list_data.freezed.dart';
+final class ApodsListData extends Equatable {
+  const ApodsListData({
+    required this.apodPages,
+    required this.apodPageKeys,
+    required this.hasNextPage,
+  });
 
-@freezed
-abstract class ApodsListData with _$ApodsListData {
-  const factory ApodsListData({
-    required List<List<Apod>> apodPages,
-    required List<ApodsPageKey> apodPageKeys,
-    required bool hasNextPage,
-  }) = _ApodsListData;
+  final List<List<Apod>> apodPages;
+  final List<ApodsPageKey> apodPageKeys;
+  final bool hasNextPage;
+
+  @override
+  List<Object?> get props => [apodPages, apodPageKeys, hasNextPage];
 }

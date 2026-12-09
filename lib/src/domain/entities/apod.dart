@@ -1,19 +1,39 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:equatable/equatable.dart';
 import 'package:hello_universe/src/domain/entities/media_type.dart';
 
-part 'apod.freezed.dart';
+final class Apod extends Equatable {
+  const Apod({
+    required this.date,
+    required this.title,
+    required this.explanation,
+    required this.mediaType,
+    required this.url,
+    required this.thumbnailUrl,
+    required this.copyright,
+    this.credit,
+    this.sourceUrl,
+  });
 
-@freezed
-abstract class Apod with _$Apod {
-  const factory Apod({
-    required DateTime date,
-    required String title,
-    required String explanation,
-    required MediaType mediaType,
-    required String? url,
-    required String? thumbnailUrl,
-    required String? copyright,
-    String? credit,
-    String? sourceUrl,
-  }) = _Apod;
+  final DateTime date;
+  final String title;
+  final String explanation;
+  final MediaType mediaType;
+  final String? url;
+  final String? thumbnailUrl;
+  final String? copyright;
+  final String? credit;
+  final String? sourceUrl;
+
+  @override
+  List<Object?> get props => [
+    date,
+    title,
+    explanation,
+    mediaType,
+    url,
+    thumbnailUrl,
+    copyright,
+    credit,
+    sourceUrl,
+  ];
 }

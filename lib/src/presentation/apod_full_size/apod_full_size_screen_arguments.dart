@@ -1,11 +1,11 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:equatable/equatable.dart';
 
-part 'apod_full_size_screen_arguments.freezed.dart';
+final class ApodFullSizeScreenArguments extends Equatable {
+  const ApodFullSizeScreenArguments({required this.url, required this.date});
 
-@freezed
-abstract class ApodFullSizeScreenArguments with _$ApodFullSizeScreenArguments {
-  const factory ApodFullSizeScreenArguments({
-    required String url,
-    required DateTime date,
-  }) = _ApodFullSizeScreenArguments;
+  final String url;
+  final DateTime date;
+
+  @override
+  List<Object?> get props => [url, date];
 }
