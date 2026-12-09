@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hello_universe/src/domain/date_time_extension.dart';
+import 'package:hello_universe/src/presentation/date_time_extension.dart';
 
 void main() {
   test('formats', () {

@@ -60,7 +60,10 @@ void main() {
       });
       final repository = ApodsRepositoryImpl(apodService: service);
       final result = await repository
-          .fetchApods(startDate: '2024-01-15', endDate: '2024-01-16')
+          .fetchApods(
+            startDate: DateTime(2024, 1, 15),
+            endDate: DateTime(2024, 1, 16),
+          )
           .run();
 
       final items = result.getOrElse((error) => fail(error.toString()));

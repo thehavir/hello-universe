@@ -17,8 +17,8 @@ late _ArrangeBuilder _builder;
 
 @GenerateNiceMocks([MockSpec<ApodService>()])
 void main() {
-  const startDate = '2020-02-25';
-  const endDate = '2020-02-05';
+  final startDate = DateTime(2020, 2, 5);
+  final endDate = DateTime(2020, 2, 25);
   setUp(() => _builder = _ArrangeBuilder());
 
   test('can be created', () {
@@ -37,17 +37,21 @@ void main() {
     });
 
     group('on run on $TaskEither', () {
-      test('calls fetchApods on $ApodService', () async {
-        const startDate = '2000-10-22';
-        const endDate = '2000-10-02';
+      test('calls fetchApods on $ApodService '
+          'with dates in the API format', () async {
         final tested = _builder.createTested();
 
-        await tested.fetchApods(startDate: startDate, endDate: endDate).run();
+        await tested
+            .fetchApods(
+              startDate: DateTime(2000, 10, 2, 23, 59),
+              endDate: DateTime(2000, 10, 22),
+            )
+            .run();
 
         verify(
           _builder.apodService.fetchApods(
-            startDate: startDate,
-            endDate: endDate,
+            startDate: '2000-10-02',
+            endDate: '2000-10-22',
           ),
         ).called(1);
       });

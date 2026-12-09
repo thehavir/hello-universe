@@ -4,7 +4,6 @@ import 'package:hello_universe/src/domain/entities/apods_error.dart';
 import 'package:hello_universe/src/domain/entities/apods_page_key.dart';
 import 'package:hello_universe/src/domain/apods_pagination_handler.dart';
 import 'package:hello_universe/src/domain/apods_repository.dart';
-import 'package:hello_universe/src/domain/date_time_extension.dart';
 
 abstract class FetchApodsUseCase {
   TaskEither<ApodsError, ApodPage> execute({
@@ -27,8 +26,8 @@ class FetchApodsUseCaseImpl implements FetchApodsUseCase {
   }) {
     final nextPageKey = _apodsPaginationHandler.nextPageKey(currentPageKey);
     final result = _apodsRepository.fetchApods(
-      startDate: nextPageKey.startDate.format(),
-      endDate: nextPageKey.endDate.format(),
+      startDate: nextPageKey.startDate,
+      endDate: nextPageKey.endDate,
     );
 
     return result.map((apods) => ApodPage(apods: apods, pageKey: nextPageKey));

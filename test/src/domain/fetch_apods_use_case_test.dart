@@ -79,8 +79,8 @@ void main() {
 
         verify(
           _builder.apodsRepository.fetchApods(
-            startDate: '2021-01-10',
-            endDate: '2021-01-20',
+            startDate: DateTime(2021, 01, 10),
+            endDate: DateTime(2021, 01, 20),
           ),
         ).called(1);
       },

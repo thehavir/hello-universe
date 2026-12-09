@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:hello_universe/src/domain/entities/apod.dart';
-import 'package:hello_universe/src/domain/date_time_extension.dart';
+import 'package:hello_universe/src/presentation/date_time_extension.dart';
 import 'package:hello_universe/src/presentation/components/apod_image.dart';
 
 class ApodCard extends StatelessWidget {

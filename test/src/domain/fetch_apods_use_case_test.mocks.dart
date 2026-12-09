@@ -60,8 +60,8 @@ class MockApodsPaginationHandler extends _i1.Mock
 class MockApodsRepository extends _i1.Mock implements _i4.ApodsRepository {
   @override
   _i5.TaskEither<_i6.ApodsError, List<_i7.Apod>> fetchApods({
-    required String? startDate,
-    required String? endDate,
+    required DateTime? startDate,
+    required DateTime? endDate,
   }) => (super.noSuchMethod(
     Invocation.method(#fetchApods, [], {
       #startDate: startDate,
