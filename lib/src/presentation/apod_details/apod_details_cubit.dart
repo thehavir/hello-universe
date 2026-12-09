@@ -20,8 +20,7 @@ class ApodDetailsCubit extends Cubit<ApodDetailsState> {
 
   Future<void> _init() async {
     try {
-      final isVideo = _apod.mediaType == .video;
-      final url = isVideo ? _apod.thumbnailUrl : _apod.url;
+      final url = _apod.thumbnailUrl;
       if (url == null || url.isEmpty) {
         emit(state.toLoaded(null));
         return;

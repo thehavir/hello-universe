@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_redundant_argument_values
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -205,47 +205,64 @@ void main() {
         });
       });
 
-      testWidgets('calls launch on the $UriLauncher with URI from Apod\'s url '
-          'when $MediaType is ${MediaType.video}', (tester) async {
-        _builder.withApodDetailsCubitState(state: const LoadedCubitState(null));
-        final apod = TestModels.apod(mediaType: .video, url: 'fsf.org');
-        await tester.pumpTested(apod: apod);
-
-        tester
-            .widget<ApodDetailsContent>(find.byType(ApodDetailsContent))
-            .onApodTap!();
-
-        verify(_builder.uriLauncher.launch(Uri.parse('fsf.org'))).called(1);
-      });
-
-      <MediaType>[.other, .image].forEach((mediaType) {
-        testWidgets('pushes ${Routes.apodFullSizeScreen} '
-            'and passes URL and date from Apod when $MediaType is $mediaType', (
-          tester,
-        ) async {
+      for (final type in [MediaType.video, MediaType.webApp, MediaType.other]) {
+        testWidgets('opens $type in the browser', (tester) async {
           _builder.withApodDetailsCubitState(
             state: const LoadedCubitState(null),
           );
-          const url = 'fsf.org';
-          final date = DateTime(1987);
-          final apod = TestModels.apod(
-            mediaType: mediaType,
-            url: 'fsf.org',
-            date: date,
+          const url = 'https://example.test/viewer';
+          await tester.pumpTested(
+            apod: TestModels.apod(mediaType: type, url: url),
           );
-          await tester.pumpTested(apod: apod);
 
           tester
               .widget<ApodDetailsContent>(find.byType(ApodDetailsContent))
               .onApodTap!();
 
-          verify(
-            _builder.goRouter.pushNamed(
-              Routes.apodFullSizeScreen,
-              extra: ApodFullSizeScreenArguments(url: url, date: date),
-            ),
-          ).called(1);
+          verify(_builder.uriLauncher.launch(Uri.parse(url))).called(1);
         });
+      }
+
+      testWidgets('opens the source article when the media URL is missing', (
+        tester,
+      ) async {
+        _builder.withApodDetailsCubitState(state: const LoadedCubitState(null));
+        const url = 'https://example.test/article';
+        await tester.pumpTested(
+          apod: TestModels.apod(mediaType: .webApp, sourceUrl: url),
+        );
+
+        tester
+            .widget<ApodDetailsContent>(find.byType(ApodDetailsContent))
+            .onApodTap!();
+
+        verify(_builder.uriLauncher.launch(Uri.parse(url))).called(1);
+      });
+
+      testWidgets('opens the original image in the full-size viewer', (
+        tester,
+      ) async {
+        _builder.withApodDetailsCubitState(state: const LoadedCubitState(null));
+        const url = 'https://example.test/original.jpg';
+        final date = DateTime(1987);
+        await tester.pumpTested(
+          apod: TestModels.apod(
+            url: url,
+            thumbnailUrl: 'https://example.test/preview.webp',
+            date: date,
+          ),
+        );
+
+        tester
+            .widget<ApodDetailsContent>(find.byType(ApodDetailsContent))
+            .onApodTap!();
+
+        verify(
+          _builder.goRouter.pushNamed<void>(
+            Routes.apodFullSizeScreen,
+            extra: ApodFullSizeScreenArguments(url: url, date: date),
+          ),
+        ).called(1);
       });
     });
   });

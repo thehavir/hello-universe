@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NewPageErrorIndicator extends StatelessWidget {
   const NewPageErrorIndicator({required this.onRetry, super.key});

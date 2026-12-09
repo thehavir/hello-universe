@@ -13,6 +13,9 @@ final class MediaTypeDto extends EnumClass {
 
   static const MediaTypeDto video = _$video;
 
+  @BuiltValueEnumConst(wireName: 'web_app')
+  static const MediaTypeDto webApp = _$webApp;
+
   static const MediaTypeDto other = _$other;
 
   static BuiltSet<MediaTypeDto> get values => _$values;

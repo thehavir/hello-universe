@@ -1,1 +1,1 @@
-enum MediaType { image, video, other }
+enum MediaType { image, video, webApp, other }

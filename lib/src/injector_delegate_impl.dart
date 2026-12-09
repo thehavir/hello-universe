@@ -2,7 +2,6 @@ import 'package:chopper/chopper.dart';
 import 'package:chopper_built_value/chopper_built_value.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:hello_universe/src/data/apod_service.dart';
-import 'package:hello_universe/src/data/api_config_interceptor.dart';
 import 'package:hello_universe/src/data/apods_repository_impl.dart';
 import 'package:hello_universe/src/data/serializer.dart';
 import 'package:hello_universe/src/domain/apods_pagination_handler.dart';
@@ -38,19 +37,13 @@ class InjectorDelegateImpl extends InjectorDelegate {
       (resolver) => resolver.resolve<ApodServiceProvider>().create(),
     ),
     SingletonInjection<ChopperClient>(
-      (resolver) => ChopperClient(
-        baseUrl: Uri.parse('https://api.nasa.gov/'),
+      (_) => ChopperClient(
+        baseUrl: Uri.parse('https://api.hellouniverse.havir.dev'),
         converter: BuiltValueConverter(serializers),
-        interceptors: [resolver.resolve<ConfigRequestInterceptor>()],
       ),
-    ),
-    SingletonInjection<ConfigRequestInterceptor>(
-      (_) => const ConfigRequestInterceptorImpl(),
     ),
     SingletonInjection<ApodsRepository>(
-      (resolver) => ApodsRepositoryImpl(
-        apodService: resolver.resolve<ApodServiceProvider>().create(),
-      ),
+      (resolver) => ApodsRepositoryImpl(apodService: resolver.resolve()),
     ),
     SingletonInjection<Clock>((_) => const Clock()),
     SingletonInjection<ApodsPaginationHandler>(

@@ -14,11 +14,11 @@ abstract final class TestModels {
     String? title,
     String? explanation,
     MediaTypeDto? mediaType,
-    String? hdUrl,
     String? url,
     String? thumbnailUrl,
     String? copyright,
-    String? serviceVersion,
+    String? credit,
+    String? sourceUrl,
   }) => ApodDto(
     (b) => b
       ..date = date ?? '2030-01-25'
@@ -26,10 +26,10 @@ abstract final class TestModels {
       ..explanation = explanation ?? 'explanation-test1'
       ..mediaType = mediaType ?? .image
       ..url = url
-      ..hdUrl = hdUrl
       ..thumbnailUrl = thumbnailUrl
       ..copyright = copyright
-      ..serviceVersion = serviceVersion ?? 'serviceVersion-test1',
+      ..credit = credit
+      ..sourceUrl = sourceUrl,
   );
 
   static Apod apod({
@@ -37,21 +37,21 @@ abstract final class TestModels {
     String? title,
     String? explanation,
     MediaType? mediaType,
-    String? hdUrl,
     String? url,
     String? thumbnailUrl,
     String? copyright,
-    String? serviceVersion,
+    String? credit,
+    String? sourceUrl,
   }) => Apod(
     date: date ?? DateTime(2030, 01, 25),
     title: title ?? 'title-test1',
     explanation: explanation ?? 'explanation-test1',
     mediaType: mediaType ?? .image,
     url: url,
-    hdUrl: hdUrl,
     thumbnailUrl: thumbnailUrl,
     copyright: copyright,
-    serviceVersion: serviceVersion ?? 'serviceVersion-test1',
+    credit: credit,
+    sourceUrl: sourceUrl,
   );
 
   static ApodsPageKey apodsPageKey({

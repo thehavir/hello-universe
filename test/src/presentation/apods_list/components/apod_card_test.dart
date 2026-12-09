@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hello_universe/src/domain/entities/apod.dart';
@@ -61,8 +61,8 @@ void main() {
     expect(find.byType(ApodImage), findsOneWidget);
   });
 
-  testWidgets('passes ${Apod}s url to the $ApodImage', (tester) async {
-    final apod = TestModels.apod(url: 'tor.org');
+  testWidgets('passes ${Apod}s thumbnailUrl to the $ApodImage', (tester) async {
+    final apod = TestModels.apod(thumbnailUrl: 'tor.org');
     await tester.pumpTested(apod: apod);
 
     final widget = tester.widget<ApodImage>(find.byType(ApodImage));
@@ -131,7 +131,7 @@ void main() {
     });
   });
 
-  <MediaType>[.image, .other].forEach((type) {
+  <MediaType>[.image, .webApp, .other].forEach((type) {
     testWidgets('does not have play_circle_outline icon '
         'when $MediaType is $type', (tester) async {
       final apod = TestModels.apod(mediaType: type);
@@ -139,16 +139,6 @@ void main() {
 
       final widget = tester.widgetList<Stack>(find.byType(Stack)).first;
       expect(widget.children, [isA<ApodImage>()]);
-    });
-
-    testWidgets('passes url to the $ApodImage '
-        'when $MediaType is $type', (tester) async {
-      const url = 'https://duckduckgo.com/';
-      final apod = TestModels.apod(mediaType: type, url: url);
-      await tester.pumpTested(apod: apod);
-
-      final widget = tester.widget<ApodImage>(find.byType(ApodImage));
-      expect(widget.url, url);
     });
   });
 

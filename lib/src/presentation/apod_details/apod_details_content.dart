@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:hello_universe/src/domain/date_time_extension.dart';
 import 'package:hello_universe/src/domain/entities/apod.dart';
@@ -21,6 +21,10 @@ class ApodDetailsContent extends StatelessWidget {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     final isVideo = apod.mediaType == .video;
+    final metadataStyle = textTheme.bodyLarge?.copyWith(
+      color: theme.colorScheme.onSurface,
+      fontStyle: .italic,
+    );
 
     return SingleChildScrollView(
       child: Column(
@@ -34,7 +38,7 @@ class ApodDetailsContent extends StatelessWidget {
                 children: [
                   ApodImage(
                     cacheManager: cacheManager,
-                    url: isVideo ? apod.thumbnailUrl : apod.url,
+                    url: apod.thumbnailUrl,
                     height: 360,
                     fit: .cover,
                   ),
@@ -61,21 +65,15 @@ class ApodDetailsContent extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  Text(
-                    'Copyright: ${apod.copyright?.split(';').first ?? 'PUBLIC'}',
-                    style: textTheme.bodyLarge?.copyWith(
-                      color: theme.colorScheme.onSurface,
-                      fontStyle: .italic,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    apod.date.format(),
-                    style: textTheme.bodyLarge?.copyWith(
-                      color: theme.colorScheme.onSurface,
-                      fontStyle: .italic,
-                    ),
-                  ),
+                  if (apod.credit case final credit?) ...[
+                    Text('Credit: $credit', style: metadataStyle),
+                    const SizedBox(height: 8),
+                  ],
+                  if (apod.copyright case final copyright?) ...[
+                    Text('Copyright: $copyright', style: metadataStyle),
+                    const SizedBox(height: 8),
+                  ],
+                  Text(apod.date.format(), style: metadataStyle),
                 ],
               ),
             ),

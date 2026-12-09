@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:hello_universe/src/domain/entities/apods_page_key.dart';
 import 'package:hello_universe/src/domain/entities/apod.dart';
@@ -42,8 +42,8 @@ class ApodsListContent extends StatelessWidget {
       error: error,
       hasNextPage: hasNextPage,
       isLoading: isLoading,
-      pages: apodPages,
-      keys: apodPageKeys,
+      pages: apodPages ?? const [],
+      keys: apodPageKeys ?? const [],
     ),
     fetchNextPage: onFetchNextPage,
     builderDelegate: PagedChildBuilderDelegate(
@@ -58,11 +58,11 @@ class ApodsListContent extends StatelessWidget {
           const SizedBox(height: 8),
         ],
       ),
-      firstPageErrorIndicatorBuilder: (context) =>
+      firstPageErrorIndicatorBuilder: (context, error) =>
           ErrorContent(error: error, onRetry: onRetry),
       firstPageProgressIndicatorBuilder: (context) =>
           const FirstPageProgressIndicator(),
-      newPageErrorIndicatorBuilder: (context) =>
+      newPageErrorIndicatorBuilder: (context, error) =>
           NewPageErrorIndicator(onRetry: onRetry),
       newPageProgressIndicatorBuilder: (context) => const BottomLoader(),
       noItemsFoundIndicatorBuilder: (context) => const EmptyContent(),

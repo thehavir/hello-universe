@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide RootWidget;
+import 'package:material_ui/material_ui.dart' hide RootWidget;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hello_universe/src/paths.dart';

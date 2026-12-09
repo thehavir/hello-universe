@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hello_universe/src/assets.dart';
 
 class ErrorContent extends StatelessWidget {

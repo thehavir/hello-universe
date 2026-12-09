@@ -14,12 +14,10 @@ class ApodsRepositoryImpl implements ApodsRepository {
   TaskEither<ApodsError, List<Apod>> fetchApods({
     required String startDate,
     required String endDate,
-    required bool includeThumbnails,
   }) => TaskEither.tryCatch(
-    () async => (await _apodService.fetchImageList(
+    () async => (await _apodService.fetchApods(
       startDate: startDate,
       endDate: endDate,
-      includeThumbnails: includeThumbnails,
     )).map((data) => data.toEntity()).toList(),
     ApodsError.new,
   );

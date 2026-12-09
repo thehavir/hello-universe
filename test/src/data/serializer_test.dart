@@ -7,22 +7,18 @@ void main() {
   final apod = ApodDto(
     (builder) => builder
       ..copyright = '@zx11'
-      ..date = '11/11/2030'
+      ..date = '2030-11-11'
       ..explanation = 'awesome image'
-      ..hdUrl = 'xyz.com/image2'
       ..mediaType = MediaTypeDto.image
-      ..serviceVersion = '1.33.5811'
       ..title = 'title-z5'
       ..url = 'xyz.com'
       ..thumbnailUrl = 'xyz.com/thumbnail',
   );
   final serializedApod = {
     'copyright': '@zx11',
-    'date': '11/11/2030',
+    'date': '2030-11-11',
     'explanation': 'awesome image',
-    'hdurl': 'xyz.com/image2',
     'media_type': 'image',
-    'service_version': '1.33.5811',
     'title': 'title-z5',
     'url': 'xyz.com',
     'thumbnail_url': 'xyz.com/thumbnail',
@@ -49,6 +45,7 @@ void main() {
     <MediaTypeDto, String>{
       MediaTypeDto.image: 'image',
       MediaTypeDto.video: 'video',
+      MediaTypeDto.webApp: 'web_app',
       MediaTypeDto.other: 'other',
     }.forEach((type, value) {
       test('serializes $type into $value', () {

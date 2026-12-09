@@ -31,34 +31,23 @@ void main() {
     test('returns $TaskEither', () {
       final tested = _builder.createTested();
 
-      final result = tested.fetchApods(
-        startDate: startDate,
-        endDate: endDate,
-        includeThumbnails: true,
-      );
+      final result = tested.fetchApods(startDate: startDate, endDate: endDate);
 
       expect(result, isA<TaskEither>());
     });
 
     group('on run on $TaskEither', () {
-      test('calls fetchImageList on $ApodService', () async {
+      test('calls fetchApods on $ApodService', () async {
         const startDate = '2000-10-22';
         const endDate = '2000-10-02';
         final tested = _builder.createTested();
 
-        await tested
-            .fetchApods(
-              startDate: startDate,
-              endDate: endDate,
-              includeThumbnails: true,
-            )
-            .run();
+        await tested.fetchApods(startDate: startDate, endDate: endDate).run();
 
         verify(
-          _builder.apodService.fetchImageList(
+          _builder.apodService.fetchApods(
             startDate: startDate,
             endDate: endDate,
-            includeThumbnails: true,
           ),
         ).called(1);
       });
@@ -68,15 +57,11 @@ void main() {
         final apods = BuiltList<ApodDto>.from([
           TestModels.apodDto(title: title),
         ]);
-        _builder.withApodServiceFetchImageListSuccess(result: apods);
+        _builder.withApodServiceFetchApodsSuccess(result: apods);
         final tested = _builder.createTested();
 
         final taskResult = await tested
-            .fetchApods(
-              startDate: startDate,
-              endDate: endDate,
-              includeThumbnails: true,
-            )
+            .fetchApods(startDate: startDate, endDate: endDate)
             .run();
 
         expect((taskResult as Right).value, [TestModels.apod(title: title)]);
@@ -84,15 +69,11 @@ void main() {
 
       test('returns $ApodsError on failure', () async {
         final error = Exception('Aliens attack!');
-        _builder.withApodServiceFetchImageListFailure(error: error);
+        _builder.withApodServiceFetchApodsFailure(error: error);
         final tested = _builder.createTested();
 
         final taskResult = await tested
-            .fetchApods(
-              startDate: startDate,
-              endDate: endDate,
-              includeThumbnails: true,
-            )
+            .fetchApods(startDate: startDate, endDate: endDate)
             .run();
 
         expect(
@@ -107,12 +88,11 @@ void main() {
 class _ArrangeBuilder {
   final apodService = MockApodService();
 
-  void withApodServiceFetchImageListSuccess({BuiltList<ApodDto>? result}) {
+  void withApodServiceFetchApodsSuccess({BuiltList<ApodDto>? result}) {
     when(
-      _builder.apodService.fetchImageList(
+      _builder.apodService.fetchApods(
         startDate: anyNamed('startDate'),
         endDate: anyNamed('endDate'),
-        includeThumbnails: anyNamed('includeThumbnails'),
       ),
     ).thenAnswer(
       (_) async =>
@@ -120,12 +100,11 @@ class _ArrangeBuilder {
     );
   }
 
-  void withApodServiceFetchImageListFailure({Object? error}) {
+  void withApodServiceFetchApodsFailure({Object? error}) {
     when(
-      _builder.apodService.fetchImageList(
+      _builder.apodService.fetchApods(
         startDate: anyNamed('startDate'),
         endDate: anyNamed('endDate'),
-        includeThumbnails: anyNamed('includeThumbnails'),
       ),
     ).thenThrow(error ?? Exception('error'));
   }

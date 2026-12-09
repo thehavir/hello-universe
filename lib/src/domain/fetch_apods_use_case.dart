@@ -29,7 +29,6 @@ class FetchApodsUseCaseImpl implements FetchApodsUseCase {
     final result = _apodsRepository.fetchApods(
       startDate: nextPageKey.startDate.format(),
       endDate: nextPageKey.endDate.format(),
-      includeThumbnails: true,
     );
 
     return result.map((apods) => ApodPage(apods: apods, pageKey: nextPageKey));

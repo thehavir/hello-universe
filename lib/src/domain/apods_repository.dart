@@ -6,6 +6,5 @@ abstract class ApodsRepository {
   TaskEither<ApodsError, List<Apod>> fetchApods({
     required String startDate,
     required String endDate,
-    required bool includeThumbnails,
   });
 }

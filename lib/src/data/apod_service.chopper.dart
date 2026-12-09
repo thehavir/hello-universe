@@ -19,34 +19,14 @@ final class _$ApodService extends ApodService {
   final Type definitionType = ApodService;
 
   @override
-  Future<ApodDto> fetchImage({required bool includeThumbnails}) async {
-    final Uri $url = Uri.parse('/planetary/apod');
-    final Map<String, dynamic> $params = <String, dynamic>{
-      'thumbs': includeThumbnails,
-    };
-    final Request $request = Request(
-      'GET',
-      $url,
-      client.baseUrl,
-      parameters: $params,
-    );
-    final Response<ApodDto> $response = await client.send<ApodDto, ApodDto>(
-      $request,
-    );
-    return $response.bodyOrThrow;
-  }
-
-  @override
-  Future<BuiltList<ApodDto>> fetchImageList({
+  Future<BuiltList<ApodDto>> fetchApods({
     required String startDate,
     required String endDate,
-    required bool includeThumbnails,
   }) async {
-    final Uri $url = Uri.parse('/planetary/apod');
+    final Uri $url = Uri.parse('/apods');
     final Map<String, dynamic> $params = <String, dynamic>{
       'start_date': startDate,
       'end_date': endDate,
-      'thumbs': includeThumbnails,
     };
     final Request $request = Request(
       'GET',

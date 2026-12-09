@@ -38,25 +38,28 @@ class _$ApodDtoSerializer implements StructuredSerializer<ApodDto> {
         object.mediaType,
         specifiedType: const FullType(MediaTypeDto),
       ),
-      'service_version',
-      serializers.serialize(
-        object.serviceVersion,
-        specifiedType: const FullType(String),
-      ),
     ];
     Object? value;
-    value = object.url;
+    value = object.credit;
     if (value != null) {
       result
-        ..add('url')
+        ..add('credit')
         ..add(
           serializers.serialize(value, specifiedType: const FullType(String)),
         );
     }
-    value = object.hdUrl;
+    value = object.copyright;
     if (value != null) {
       result
-        ..add('hdurl')
+        ..add('copyright')
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
+    }
+    value = object.url;
+    if (value != null) {
+      result
+        ..add('url')
         ..add(
           serializers.serialize(value, specifiedType: const FullType(String)),
         );
@@ -69,10 +72,10 @@ class _$ApodDtoSerializer implements StructuredSerializer<ApodDto> {
           serializers.serialize(value, specifiedType: const FullType(String)),
         );
     }
-    value = object.copyright;
+    value = object.sourceUrl;
     if (value != null) {
       result
-        ..add('copyright')
+        ..add('source_url')
         ..add(
           serializers.serialize(value, specifiedType: const FullType(String)),
         );
@@ -118,6 +121,18 @@ class _$ApodDtoSerializer implements StructuredSerializer<ApodDto> {
                   )!
                   as String;
           break;
+        case 'credit':
+          result.credit = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
+          break;
+        case 'copyright':
+          result.copyright = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String?;
+          break;
         case 'media_type':
           result.mediaType =
               serializers.deserialize(
@@ -132,31 +147,17 @@ class _$ApodDtoSerializer implements StructuredSerializer<ApodDto> {
             specifiedType: const FullType(String),
           ) as String?;
           break;
-        case 'hdurl':
-          result.hdUrl = serializers.deserialize(
-            value,
-            specifiedType: const FullType(String),
-          ) as String?;
-          break;
         case 'thumbnail_url':
           result.thumbnailUrl = serializers.deserialize(
             value,
             specifiedType: const FullType(String),
           ) as String?;
           break;
-        case 'copyright':
-          result.copyright = serializers.deserialize(
+        case 'source_url':
+          result.sourceUrl = serializers.deserialize(
             value,
             specifiedType: const FullType(String),
           ) as String?;
-          break;
-        case 'service_version':
-          result.serviceVersion =
-              serializers.deserialize(
-                    value,
-                    specifiedType: const FullType(String),
-                  )!
-                  as String;
           break;
       }
     }
@@ -173,17 +174,17 @@ class _$ApodDto extends ApodDto {
   @override
   final String explanation;
   @override
+  final String? credit;
+  @override
+  final String? copyright;
+  @override
   final MediaTypeDto mediaType;
   @override
   final String? url;
   @override
-  final String? hdUrl;
-  @override
   final String? thumbnailUrl;
   @override
-  final String? copyright;
-  @override
-  final String serviceVersion;
+  final String? sourceUrl;
 
   factory _$ApodDto([void Function(ApodDtoBuilder)? updates]) =>
       (ApodDtoBuilder()..update(updates))._build();
@@ -192,12 +193,12 @@ class _$ApodDto extends ApodDto {
     required this.date,
     required this.title,
     required this.explanation,
+    this.credit,
+    this.copyright,
     required this.mediaType,
     this.url,
-    this.hdUrl,
     this.thumbnailUrl,
-    this.copyright,
-    required this.serviceVersion,
+    this.sourceUrl,
   }) : super._();
   @override
   ApodDto rebuild(void Function(ApodDtoBuilder) updates) =>
@@ -213,12 +214,12 @@ class _$ApodDto extends ApodDto {
         date == other.date &&
         title == other.title &&
         explanation == other.explanation &&
+        credit == other.credit &&
+        copyright == other.copyright &&
         mediaType == other.mediaType &&
         url == other.url &&
-        hdUrl == other.hdUrl &&
         thumbnailUrl == other.thumbnailUrl &&
-        copyright == other.copyright &&
-        serviceVersion == other.serviceVersion;
+        sourceUrl == other.sourceUrl;
   }
 
   @override
@@ -227,12 +228,12 @@ class _$ApodDto extends ApodDto {
     _$hash = $jc(_$hash, date.hashCode);
     _$hash = $jc(_$hash, title.hashCode);
     _$hash = $jc(_$hash, explanation.hashCode);
+    _$hash = $jc(_$hash, credit.hashCode);
+    _$hash = $jc(_$hash, copyright.hashCode);
     _$hash = $jc(_$hash, mediaType.hashCode);
     _$hash = $jc(_$hash, url.hashCode);
-    _$hash = $jc(_$hash, hdUrl.hashCode);
     _$hash = $jc(_$hash, thumbnailUrl.hashCode);
-    _$hash = $jc(_$hash, copyright.hashCode);
-    _$hash = $jc(_$hash, serviceVersion.hashCode);
+    _$hash = $jc(_$hash, sourceUrl.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -243,12 +244,12 @@ class _$ApodDto extends ApodDto {
           ..add('date', date)
           ..add('title', title)
           ..add('explanation', explanation)
+          ..add('credit', credit)
+          ..add('copyright', copyright)
           ..add('mediaType', mediaType)
           ..add('url', url)
-          ..add('hdUrl', hdUrl)
           ..add('thumbnailUrl', thumbnailUrl)
-          ..add('copyright', copyright)
-          ..add('serviceVersion', serviceVersion))
+          ..add('sourceUrl', sourceUrl))
         .toString();
   }
 }
@@ -268,6 +269,14 @@ class ApodDtoBuilder implements Builder<ApodDto, ApodDtoBuilder> {
   String? get explanation => _$this._explanation;
   set explanation(String? explanation) => _$this._explanation = explanation;
 
+  String? _credit;
+  String? get credit => _$this._credit;
+  set credit(String? credit) => _$this._credit = credit;
+
+  String? _copyright;
+  String? get copyright => _$this._copyright;
+  set copyright(String? copyright) => _$this._copyright = copyright;
+
   MediaTypeDto? _mediaType;
   MediaTypeDto? get mediaType => _$this._mediaType;
   set mediaType(MediaTypeDto? mediaType) => _$this._mediaType = mediaType;
@@ -276,22 +285,13 @@ class ApodDtoBuilder implements Builder<ApodDto, ApodDtoBuilder> {
   String? get url => _$this._url;
   set url(String? url) => _$this._url = url;
 
-  String? _hdUrl;
-  String? get hdUrl => _$this._hdUrl;
-  set hdUrl(String? hdUrl) => _$this._hdUrl = hdUrl;
-
   String? _thumbnailUrl;
   String? get thumbnailUrl => _$this._thumbnailUrl;
   set thumbnailUrl(String? thumbnailUrl) => _$this._thumbnailUrl = thumbnailUrl;
 
-  String? _copyright;
-  String? get copyright => _$this._copyright;
-  set copyright(String? copyright) => _$this._copyright = copyright;
-
-  String? _serviceVersion;
-  String? get serviceVersion => _$this._serviceVersion;
-  set serviceVersion(String? serviceVersion) =>
-      _$this._serviceVersion = serviceVersion;
+  String? _sourceUrl;
+  String? get sourceUrl => _$this._sourceUrl;
+  set sourceUrl(String? sourceUrl) => _$this._sourceUrl = sourceUrl;
 
   ApodDtoBuilder();
 
@@ -301,12 +301,12 @@ class ApodDtoBuilder implements Builder<ApodDto, ApodDtoBuilder> {
       _date = $v.date;
       _title = $v.title;
       _explanation = $v.explanation;
+      _credit = $v.credit;
+      _copyright = $v.copyright;
       _mediaType = $v.mediaType;
       _url = $v.url;
-      _hdUrl = $v.hdUrl;
       _thumbnailUrl = $v.thumbnailUrl;
-      _copyright = $v.copyright;
-      _serviceVersion = $v.serviceVersion;
+      _sourceUrl = $v.sourceUrl;
       _$v = null;
     }
     return this;
@@ -340,20 +340,16 @@ class ApodDtoBuilder implements Builder<ApodDto, ApodDtoBuilder> {
             r'ApodDto',
             'explanation',
           ),
+          credit: credit,
+          copyright: copyright,
           mediaType: BuiltValueNullFieldError.checkNotNull(
             mediaType,
             r'ApodDto',
             'mediaType',
           ),
           url: url,
-          hdUrl: hdUrl,
           thumbnailUrl: thumbnailUrl,
-          copyright: copyright,
-          serviceVersion: BuiltValueNullFieldError.checkNotNull(
-            serviceVersion,
-            r'ApodDto',
-            'serviceVersion',
-          ),
+          sourceUrl: sourceUrl,
         );
     replace(_$result);
     return _$result;

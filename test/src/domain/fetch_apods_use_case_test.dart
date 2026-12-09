@@ -81,7 +81,6 @@ void main() {
           _builder.apodsRepository.fetchApods(
             startDate: '2021-01-10',
             endDate: '2021-01-20',
-            includeThumbnails: true,
           ),
         ).called(1);
       },
@@ -146,7 +145,6 @@ class _ArrangeBuilder {
       _builder.apodsRepository.fetchApods(
         startDate: anyNamed('startDate'),
         endDate: anyNamed('endDate'),
-        includeThumbnails: anyNamed('includeThumbnails'),
       ),
     ).thenAnswer(
       (_) => TaskEither<ApodsError, List<Apod>>.fromEither(
@@ -160,7 +158,6 @@ class _ArrangeBuilder {
       _builder.apodsRepository.fetchApods(
         startDate: anyNamed('startDate'),
         endDate: anyNamed('endDate'),
-        includeThumbnails: anyNamed('includeThumbnails'),
       ),
     ).thenAnswer(
       (_) => TaskEither<ApodsError, List<Apod>>.fromEither(

@@ -1,6 +1,6 @@
 # Hello Universe!
 
-A Flutter app that displays NASA's Astronomy Picture of the Day (APOD) using the NASA API.
+A Flutter app that displays NASA's Astronomy Picture of the Day (APOD) using the [Hello Universe backend](https://github.com/thehavir/hello-universe-be).
 
 ## Technical Overview
 
@@ -45,3 +45,5 @@ flutter test
 # Run app
 flutter run
 ```
+
+The app uses `https://api.hellouniverse.havir.dev`. For Flutter Web, the API must allow the app's origin through CORS.

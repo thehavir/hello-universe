@@ -1,6 +1,6 @@
 // ignore_for_file: avoid_redundant_argument_values
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hello_universe/src/domain/entities/apod.dart';
@@ -62,8 +62,8 @@ void main() {
     expect(find.byType(ApodImage), findsOneWidget);
   });
 
-  testWidgets('passes ${Apod}s url to the $ApodImage', (tester) async {
-    final apod = TestModels.apod(url: 'tor.org');
+  testWidgets('passes ${Apod}s thumbnailUrl to the $ApodImage', (tester) async {
+    final apod = TestModels.apod(thumbnailUrl: 'tor.org');
     await tester.pumpTested(apod: apod);
 
     final widget = tester.widget<ApodImage>(find.byType(ApodImage));
@@ -139,7 +139,7 @@ void main() {
     });
   });
 
-  <MediaType>[.image, .other].forEach((type) {
+  <MediaType>[.image, .webApp, .other].forEach((type) {
     testWidgets('does not have play_circle_outline icon '
         'when $MediaType is $type', (tester) async {
       final apod = TestModels.apod(mediaType: type);
@@ -147,16 +147,6 @@ void main() {
 
       final widget = tester.widgetList<Stack>(find.byType(Stack)).first;
       expect(widget.children, [isA<ApodImage>()]);
-    });
-
-    testWidgets('passes url to the $ApodImage '
-        'when $MediaType is $type', (tester) async {
-      const url = 'https://duckduckgo.com/';
-      final apod = TestModels.apod(mediaType: type, url: url);
-      await tester.pumpTested(apod: apod);
-
-      final widget = tester.widget<ApodImage>(find.byType(ApodImage));
-      expect(widget.url, url);
     });
   });
 
@@ -197,19 +187,25 @@ void main() {
     expect(find.text('Copyright: CC-BY'), findsOneWidget);
   });
 
-  testWidgets('shows part of copyright before semicolon '
-      'when it does not have semicolon', (tester) async {
-    final apod = TestModels.apod(copyright: 'CC-BY; extra data');
+  testWidgets('shows the full copyright and credit from the backend', (
+    tester,
+  ) async {
+    final apod = TestModels.apod(
+      copyright: 'CC-BY; extra data',
+      credit: 'APOD team',
+    );
     await tester.pumpTested(apod: apod);
 
-    expect(find.text('Copyright: CC-BY'), findsOneWidget);
+    expect(find.text('Copyright: CC-BY; extra data'), findsOneWidget);
+    expect(find.text('Credit: APOD team'), findsOneWidget);
   });
 
-  testWidgets('shows PUBLIC as copyright when it is null', (tester) async {
-    final apod = TestModels.apod(copyright: null);
-    await tester.pumpTested(apod: apod);
+  testWidgets('omits the copyright label when the backend supplied none', (
+    tester,
+  ) async {
+    await tester.pumpTested(apod: TestModels.apod());
 
-    expect(find.text('Copyright: PUBLIC'), findsOneWidget);
+    expect(find.textContaining('Copyright:'), findsNothing);
   });
 
   testWidgets('copyright has bodyLarge text theme with ${FontStyle.italic}', (

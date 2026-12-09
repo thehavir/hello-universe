@@ -9,16 +9,10 @@ part 'apod_service.chopper.dart';
 
 @ChopperApi()
 abstract class ApodService extends ChopperService {
-  @Get(path: '/planetary/apod')
-  Future<ApodDto> fetchImage({
-    @Query('thumbs') required bool includeThumbnails,
-  });
-
-  @Get(path: '/planetary/apod')
-  Future<BuiltList<ApodDto>> fetchImageList({
+  @Get(path: '/apods')
+  Future<BuiltList<ApodDto>> fetchApods({
     @Query('start_date') required String startDate,
     @Query('end_date') required String endDate,
-    @Query('thumbs') required bool includeThumbnails,
   });
 }
 

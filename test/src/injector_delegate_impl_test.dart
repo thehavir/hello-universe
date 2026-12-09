@@ -1,9 +1,8 @@
 import 'package:chopper/chopper.dart';
 import 'package:chopper_built_value/chopper_built_value.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_test/flutter_test.dart' show testWidgets;
-import 'package:hello_universe/src/data/api_config_interceptor.dart';
 import 'package:hello_universe/src/data/apod_service.dart';
 import 'package:hello_universe/src/domain/entities/apod.dart';
 import 'package:hello_universe/src/injector_delegate_impl.dart';
@@ -66,7 +65,10 @@ void main() {
 
       final injected = tested.resolve<ChopperClient>();
 
-      expect(injected.baseUrl, Uri.parse('https://api.nasa.gov/'));
+      expect(
+        injected.baseUrl,
+        Uri.parse('https://api.hellouniverse.havir.dev'),
+      );
     });
 
     test('has $BuiltValueConverter converter', () {
@@ -76,22 +78,6 @@ void main() {
 
       expect(injected.converter, isA<BuiltValueConverter>());
     });
-
-    test('has $ConfigRequestInterceptor as $Interceptor', () {
-      final tested = _builder.createTested();
-
-      final injected = tested.resolve<ChopperClient>();
-
-      expect(injected.interceptors, [isA<ConfigRequestInterceptor>()]);
-    });
-  });
-
-  test('$ConfigRequestInterceptor is injected', () {
-    final tested = _builder.createTested();
-
-    final injected = tested.resolve<ConfigRequestInterceptor>();
-
-    expect(injected, isA<ConfigRequestInterceptorImpl>());
   });
 
   test('$UriLauncher is injected', () {

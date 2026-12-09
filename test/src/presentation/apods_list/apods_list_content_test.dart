@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hello_universe/src/domain/entities/apods_page_key.dart';
@@ -232,7 +232,7 @@ void main() {
 
       final widget = tester
           .findPagedChildBuilderDelegate()
-          .firstPageErrorIndicatorBuilder!(context);
+          .firstPageErrorIndicatorBuilder!(context, 'error');
       expect(widget, isA<ErrorContent>());
     },
   );
@@ -244,6 +244,7 @@ void main() {
     final widget =
         tester.findPagedChildBuilderDelegate().firstPageErrorIndicatorBuilder!(
           context,
+          error,
         ) as ErrorContent;
     expect(widget.error, error);
   });
@@ -255,6 +256,7 @@ void main() {
     final widget =
         tester.findPagedChildBuilderDelegate().firstPageErrorIndicatorBuilder!(
           context,
+          'error',
         ) as ErrorContent;
     expect(widget.onRetry, callback);
   });
@@ -275,7 +277,7 @@ void main() {
 
     final widget = tester
         .findPagedChildBuilderDelegate()
-        .newPageErrorIndicatorBuilder!(context);
+        .newPageErrorIndicatorBuilder!(context, 'error');
     expect(widget, isA<NewPageErrorIndicator>());
   });
 
@@ -286,6 +288,7 @@ void main() {
     final widget =
         tester.findPagedChildBuilderDelegate().newPageErrorIndicatorBuilder!(
           context,
+          'error',
         ) as NewPageErrorIndicator;
     expect(widget.onRetry, callback);
   });

@@ -62,19 +62,16 @@ class MockApodsRepository extends _i1.Mock implements _i4.ApodsRepository {
   _i5.TaskEither<_i6.ApodsError, List<_i7.Apod>> fetchApods({
     required String? startDate,
     required String? endDate,
-    required bool? includeThumbnails,
   }) => (super.noSuchMethod(
     Invocation.method(#fetchApods, [], {
       #startDate: startDate,
       #endDate: endDate,
-      #includeThumbnails: includeThumbnails,
     }),
     returnValue: _i8.dummyValue<_i5.TaskEither<_i6.ApodsError, List<_i7.Apod>>>(
       this,
       Invocation.method(#fetchApods, [], {
         #startDate: startDate,
         #endDate: endDate,
-        #includeThumbnails: includeThumbnails,
       }),
     ),
     returnValueForMissingStub: _i8
@@ -83,7 +80,6 @@ class MockApodsRepository extends _i1.Mock implements _i4.ApodsRepository {
           Invocation.method(#fetchApods, [], {
             #startDate: startDate,
             #endDate: endDate,
-            #includeThumbnails: includeThumbnails,
           }),
         ),
   ) as _i5.TaskEither<_i6.ApodsError, List<_i7.Apod>>);

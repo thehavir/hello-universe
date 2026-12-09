@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:hello_universe/src/domain/entities/apod.dart';
 import 'package:hello_universe/src/domain/date_time_extension.dart';
@@ -36,7 +36,7 @@ class ApodCard extends StatelessWidget {
                   children: [
                     ApodImage(
                       cacheManager: cacheManager,
-                      url: isVideo ? apod.thumbnailUrl : apod.url,
+                      url: apod.thumbnailUrl,
                       height: 180,
                     ),
                     if (isVideo)

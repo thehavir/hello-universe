@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:go_router/go_router.dart';
@@ -47,27 +47,34 @@ class _Consumer extends StatelessWidget {
         child: ApodDetailsContent(
           apod: apod,
           cacheManager: cacheManager,
-          onApodTap: state.isApodReady ? () => _onApodTap(context) : null,
+          onApodTap: apod.mediaType != .image || state.isApodReady
+              ? () => _onApodTap(context)
+              : null,
         ),
       ),
     ),
   );
 
   void _onApodTap(BuildContext context) async {
-    final url = apod.url;
-    if (url == null || url.isEmpty) {
-      _showSnackbar(context);
+    final isImage = apod.mediaType == .image;
+    final mediaUrl = apod.url;
+    if (isImage && mediaUrl != null && mediaUrl.isNotEmpty) {
+      await context.pushNamed<void>(
+        Routes.apodFullSizeScreen,
+        extra: ApodFullSizeScreenArguments(url: mediaUrl, date: apod.date),
+      );
       return;
     }
 
-    if (apod.mediaType == .video) {
-      await uriLauncher.launch(Uri.parse(url));
-    } else {
-      await context.pushNamed(
-        Routes.apodFullSizeScreen,
-        extra: ApodFullSizeScreenArguments(url: url, date: apod.date),
-      );
+    final url = mediaUrl != null && mediaUrl.isNotEmpty
+        ? mediaUrl
+        : apod.sourceUrl;
+    final uri = url == null ? null : Uri.tryParse(url);
+    if (uri == null || !{'http', 'https'}.contains(uri.scheme)) {
+      _showSnackbar(context);
+      return;
     }
+    await uriLauncher.launch(uri);
   }
 
   void _showSnackbar(BuildContext context) => ScaffoldMessenger.of(
