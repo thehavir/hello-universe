@@ -1,4 +1,3 @@
-import 'package:built_collection/built_collection.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hello_universe/src/data/apod_service.dart';
 import 'package:hello_universe/src/data/apods_repository_impl.dart';
@@ -58,9 +57,7 @@ void main() {
 
       test('returns ${List<Apod>} on success', () async {
         const title = 'Mars!';
-        final apods = BuiltList<ApodDto>.from([
-          TestModels.apodDto(title: title),
-        ]);
+        final apods = [TestModels.apodDto(title: title)];
         _builder.withApodServiceFetchApodsSuccess(result: apods);
         final tested = _builder.createTested();
 
@@ -92,16 +89,13 @@ void main() {
 class _ArrangeBuilder {
   final apodService = MockApodService();
 
-  void withApodServiceFetchApodsSuccess({BuiltList<ApodDto>? result}) {
+  void withApodServiceFetchApodsSuccess({List<ApodDto>? result}) {
     when(
       _builder.apodService.fetchApods(
         startDate: anyNamed('startDate'),
         endDate: anyNamed('endDate'),
       ),
-    ).thenAnswer(
-      (_) async =>
-          Future.value(result ?? BuiltList.from([TestModels.apodDto()])),
-    );
+    ).thenAnswer((_) async => Future.value(result ?? [TestModels.apodDto()]));
   }
 
   void withApodServiceFetchApodsFailure({Object? error}) {

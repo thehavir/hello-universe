@@ -1,9 +1,9 @@
 import 'package:chopper/chopper.dart';
-import 'package:chopper_built_value/chopper_built_value.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:flutter_test/flutter_test.dart' show testWidgets;
 import 'package:hello_universe/src/data/apod_service.dart';
+import 'package:hello_universe/src/data/json_serializable_converter.dart';
 import 'package:hello_universe/src/domain/entities/apod.dart';
 import 'package:hello_universe/src/injector_delegate_impl.dart';
 import 'package:hello_universe/src/presentation/apod_details/apod_details_cubit.dart';
@@ -71,12 +71,12 @@ void main() {
       );
     });
 
-    test('has $BuiltValueConverter converter', () {
+    test('has $JsonSerializableConverter converter', () {
       final tested = _builder.createTested();
 
       final injected = tested.resolve<ChopperClient>();
 
-      expect(injected.converter, isA<BuiltValueConverter>());
+      expect(injected.converter, isA<JsonSerializableConverter>());
     });
   });
 

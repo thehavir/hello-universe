@@ -20,16 +20,15 @@ abstract final class TestModels {
     String? credit,
     String? sourceUrl,
   }) => ApodDto(
-    (b) => b
-      ..date = date ?? '2030-01-25'
-      ..title = title ?? 'title-test1'
-      ..explanation = explanation ?? 'explanation-test1'
-      ..mediaType = mediaType ?? .image
-      ..url = url
-      ..thumbnailUrl = thumbnailUrl
-      ..copyright = copyright
-      ..credit = credit
-      ..sourceUrl = sourceUrl,
+    date: date ?? '2030-01-25',
+    title: title ?? 'title-test1',
+    explanation: explanation ?? 'explanation-test1',
+    mediaType: mediaType ?? .image,
+    url: url,
+    thumbnailUrl: thumbnailUrl,
+    copyright: copyright,
+    credit: credit,
+    sourceUrl: sourceUrl,
   );
 
   static Apod apod({

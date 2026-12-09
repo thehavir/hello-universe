@@ -19,7 +19,7 @@ final class _$ApodService extends ApodService {
   final Type definitionType = ApodService;
 
   @override
-  Future<BuiltList<ApodDto>> fetchApods({
+  Future<List<ApodDto>> fetchApods({
     required String startDate,
     required String endDate,
   }) async {
@@ -34,8 +34,8 @@ final class _$ApodService extends ApodService {
       client.baseUrl,
       parameters: $params,
     );
-    final Response<BuiltList<ApodDto>> $response = await client
-        .send<BuiltList<ApodDto>, ApodDto>($request);
+    final Response<List<ApodDto>> $response = await client
+        .send<List<ApodDto>, ApodDto>($request);
     return $response.bodyOrThrow;
   }
 }

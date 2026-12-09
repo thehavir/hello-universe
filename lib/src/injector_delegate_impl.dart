@@ -1,9 +1,9 @@
 import 'package:chopper/chopper.dart';
-import 'package:chopper_built_value/chopper_built_value.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:hello_universe/src/data/apod_service.dart';
 import 'package:hello_universe/src/data/apods_repository_impl.dart';
-import 'package:hello_universe/src/data/serializer.dart';
+import 'package:hello_universe/src/data/json_serializable_converter.dart';
+import 'package:hello_universe/src/data/models/apod_dto.dart';
 import 'package:hello_universe/src/domain/apods_pagination_handler.dart';
 import 'package:hello_universe/src/domain/apods_repository.dart';
 import 'package:hello_universe/src/domain/entities/apod.dart';
@@ -39,7 +39,7 @@ class InjectorDelegateImpl extends InjectorDelegate {
     SingletonInjection<ChopperClient>(
       (_) => ChopperClient(
         baseUrl: Uri.parse('https://api.hellouniverse.havir.dev'),
-        converter: BuiltValueConverter(serializers),
+        converter: const JsonSerializableConverter({ApodDto: ApodDto.fromJson}),
       ),
     ),
     SingletonInjection<ApodsRepository>(

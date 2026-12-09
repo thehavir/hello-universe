@@ -4,14 +4,13 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'dart:async' as _i6;
+import 'dart:async' as _i5;
 
-import 'package:built_collection/built_collection.dart' as _i2;
-import 'package:chopper/chopper.dart' as _i4;
-import 'package:hello_universe/src/data/apod_service.dart' as _i3;
-import 'package:hello_universe/src/data/models/apod_dto.dart' as _i7;
+import 'package:chopper/chopper.dart' as _i3;
+import 'package:hello_universe/src/data/apod_service.dart' as _i2;
+import 'package:hello_universe/src/data/models/apod_dto.dart' as _i6;
 import 'package:mockito/mockito.dart' as _i1;
-import 'package:mockito/src/dummies.dart' as _i5;
+import 'package:mockito/src/dummies.dart' as _i4;
 
 // ignore_for_file: type=lint
 // ignore_for_file: avoid_redundant_argument_values
@@ -34,27 +33,22 @@ class _FakeType_0 extends _i1.SmartFake implements Type {
     : super(parent, parentInvocation);
 }
 
-class _FakeBuiltList_1<E> extends _i1.SmartFake implements _i2.BuiltList<E> {
-  _FakeBuiltList_1(Object parent, Invocation parentInvocation)
-    : super(parent, parentInvocation);
-}
-
 /// A class which mocks [ApodService].
 ///
 /// See the documentation for Mockito's code generation for more information.
-class MockApodService extends _i1.Mock implements _i3.ApodService {
+class MockApodService extends _i1.Mock implements _i2.ApodService {
   @override
-  _i4.ChopperClient get client => (super.noSuchMethod(
+  _i3.ChopperClient get client => (super.noSuchMethod(
     Invocation.getter(#client),
-    returnValue: _i5.dummyValue<_i4.ChopperClient>(
+    returnValue: _i4.dummyValue<_i3.ChopperClient>(
       this,
       Invocation.getter(#client),
     ),
-    returnValueForMissingStub: _i5.dummyValue<_i4.ChopperClient>(
+    returnValueForMissingStub: _i4.dummyValue<_i3.ChopperClient>(
       this,
       Invocation.getter(#client),
     ),
-  ) as _i4.ChopperClient);
+  ) as _i3.ChopperClient);
 
   @override
   Type get definitionType => (super.noSuchMethod(
@@ -67,13 +61,13 @@ class MockApodService extends _i1.Mock implements _i3.ApodService {
   ) as Type);
 
   @override
-  set client(_i4.ChopperClient? value) => super.noSuchMethod(
+  set client(_i3.ChopperClient? value) => super.noSuchMethod(
     Invocation.setter(#client, value),
     returnValueForMissingStub: null,
   );
 
   @override
-  _i6.Future<_i2.BuiltList<_i7.ApodDto>> fetchApods({
+  _i5.Future<List<_i6.ApodDto>> fetchApods({
     required String? startDate,
     required String? endDate,
   }) => (super.noSuchMethod(
@@ -81,23 +75,9 @@ class MockApodService extends _i1.Mock implements _i3.ApodService {
       #startDate: startDate,
       #endDate: endDate,
     }),
-    returnValue: _i6.Future<_i2.BuiltList<_i7.ApodDto>>.value(
-      _FakeBuiltList_1<_i7.ApodDto>(
-        this,
-        Invocation.method(#fetchApods, [], {
-          #startDate: startDate,
-          #endDate: endDate,
-        }),
-      ),
+    returnValue: _i5.Future<List<_i6.ApodDto>>.value(<_i6.ApodDto>[]),
+    returnValueForMissingStub: _i5.Future<List<_i6.ApodDto>>.value(
+      <_i6.ApodDto>[],
     ),
-    returnValueForMissingStub: _i6.Future<_i2.BuiltList<_i7.ApodDto>>.value(
-      _FakeBuiltList_1<_i7.ApodDto>(
-        this,
-        Invocation.method(#fetchApods, [], {
-          #startDate: startDate,
-          #endDate: endDate,
-        }),
-      ),
-    ),
-  ) as _i6.Future<_i2.BuiltList<_i7.ApodDto>>);
+  ) as _i5.Future<List<_i6.ApodDto>>);
 }

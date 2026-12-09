@@ -1,8 +1,8 @@
 import 'package:chopper/chopper.dart';
-import 'package:chopper_built_value/chopper_built_value.dart';
 import 'package:hello_universe/src/data/apod_service.dart';
 import 'package:hello_universe/src/data/apods_repository_impl.dart';
-import 'package:hello_universe/src/data/serializer.dart';
+import 'package:hello_universe/src/data/json_serializable_converter.dart';
+import 'package:hello_universe/src/data/models/apod_dto.dart';
 import 'package:hello_universe/src/domain/entities/media_type.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -13,7 +13,7 @@ void main() {
     final client = ChopperClient(
       baseUrl: Uri.parse('https://api.example.test'),
       client: MockClient(handle),
-      converter: BuiltValueConverter(serializers),
+      converter: const JsonSerializableConverter({ApodDto: ApodDto.fromJson}),
     );
     addTearDown(client.dispose);
     return ApodServiceProviderImpl(chopperClient: client).create();
