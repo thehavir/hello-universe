@@ -19,7 +19,6 @@ class ApodCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isVideo = apod.mediaType == .video;
 
     return Card(
       shape: const RoundedRectangleBorder(borderRadius: .all(.circular(8))),
@@ -30,7 +29,7 @@ class ApodCard extends StatelessWidget {
             Hero(
               tag: apod.date,
               child: ClipRRect(
-                borderRadius: const .vertical(top: Radius.circular(8)),
+                borderRadius: const .vertical(top: .circular(8)),
                 child: Stack(
                   alignment: .center,
                   children: [
@@ -39,7 +38,7 @@ class ApodCard extends StatelessWidget {
                       url: apod.thumbnailUrl,
                       height: 180,
                     ),
-                    if (isVideo)
+                    if (apod.mediaType == .video)
                       Icon(
                         Icons.play_circle_outline,
                         color: theme.colorScheme.outline,

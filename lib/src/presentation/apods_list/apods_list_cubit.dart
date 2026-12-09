@@ -20,18 +20,17 @@ class ApodsListCubit extends Cubit<ApodsListState> {
         .execute(currentPageKey: lastPageKey)
         .run();
 
-    final newState = result.match((error) => state.toError(error), (apodPage) {
-      final allApods = [...?data?.apodPages, apodPage.apods.reversed.toList()];
-      final allApodPageKeys = [...?apodPageKeys, apodPage.pageKey];
-      return state.toLoaded(
+    final newState = result.match(
+      state.toError,
+      (apodPage) => state.toLoaded(
         ApodsListData(
-          apodPages: allApods,
-          apodPageKeys: allApodPageKeys,
+          apodPages: [...?data?.apodPages, apodPage.apods.reversed.toList()],
+          apodPageKeys: [...?apodPageKeys, apodPage.pageKey],
+          // Todo: Move pagination logic to BE instead of calculating it in FE
           hasNextPage: !apodPage.pageKey.isLastPage,
         ),
-      );
-    });
-
+      ),
+    );
     emit(newState);
   }
 
